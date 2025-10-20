@@ -125,21 +125,6 @@ class Sequences(object):
                     (specCount, 'an ' if len(unexpected) == 1 else '',
                      '' if len(unexpected) == 1 else 's',
                      ', '.join(sorted(unexpected))))
-            try:
-                sections = spec['sections']
-            except KeyError:
-                pass
-            else:
-                for sectionCount, section in enumerate(sections, start=1):
-                    unexpected = set(section) - self.LEGAL_SPEC_SECTION_KEYS
-                    if unexpected:
-                        raise ValueError(
-                            'Section %d of sequence specification %d contains '
-                            '%sunknown key%s: %s.' %
-                            (sectionCount, specCount,
-                             'an ' if len(unexpected) == 1 else '',
-                             '' if len(unexpected) == 1 else 's',
-                             ', '.join(sorted(unexpected))))
 
     def _expandSpec(self, sequenceSpec):
         """
