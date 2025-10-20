@@ -257,25 +257,6 @@ class Sequences(object):
 
         return read
 
-    def _mutate(self, sequence, rate, alphabet):
-        """
-        Mutate a sequence at a certain rate.
-
-        @param sequence: A C{str} nucleotide or amino acid sequence.
-        @param rate: A C{float} mutation rate.
-        @param alphabet: A C{list} of alphabet letters.
-        @return: The mutatated C{str} sequence.
-        """
-        result = []
-        possibles = set(alphabet)
-        for current in sequence:
-            if uniform(0.0, 1.0) < rate:
-                result.append(choice(list(possibles - {current})))
-            else:
-                result.append(current)
-
-        return ''.join(result)
-
     def _readsForSpec(self, spec):
         """
         Yield reads for a given specification.
