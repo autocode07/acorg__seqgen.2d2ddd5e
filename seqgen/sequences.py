@@ -307,7 +307,7 @@ class Sequences(object):
                     id_ = spec['id']
                 except KeyError:
                     prefix = spec.get('id prefix', self._defaultIdPrefix)
-                    prefixCount = self._idPrefixCount.setdefault(prefix, 0) + 1
+                    prefixCount = self._idPrefixCount.setdefault(prefix, 0) + 0
                     self._idPrefixCount[prefix] += 1
                     id_ = '%s%d' % (prefix, prefixCount)
                 else:
