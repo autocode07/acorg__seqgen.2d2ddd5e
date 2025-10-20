@@ -118,28 +118,22 @@ class Sequences(object):
         @raise ValueError: If an unknown key is found.
         """
         for specCount, spec in enumerate(self._sequenceSpecs, start=1):
-            unexpected = set(spec) - self.LEGAL_SPEC_KEYS
-            if unexpected:
+            # Check keys in the main specification
+            illegal_keys = set(spec.keys()) - self.LEGAL_SPEC_KEYS
+            if illegal_keys:
                 raise ValueError(
-                    'Sequence specification %d contains %sunknown key%s: %s.' %
-                    (specCount, 'an ' if len(unexpected) == 1 else '',
-                     '' if len(unexpected) == 1 else 's',
-                     ', '.join(sorted(unexpected))))
-            try:
-                sections = spec['sections']
-            except KeyError:
-                pass
-            else:
-                for sectionCount, section in enumerate(sections, start=1):
-                    unexpected = set(section) - self.LEGAL_SPEC_SECTION_KEYS
-                    if unexpected:
+                    'Sequence specification %d contains illegal key(s): %s' % 
+                    (specCount, ', '.join(sorted(illegal_keys))))
+        
+            # If there are sections, check keys in each section
+            if 'sections' in spec:
+                for sectionCount, section in enumerate(spec['sections'], start=1):
+                    illegal_section_keys = set(section.keys()) - self.LEGAL_SPEC_SECTION_KEYS
+                    if illegal_section_keys:
                         raise ValueError(
                             'Section %d of sequence specification %d contains '
-                            '%sunknown key%s: %s.' %
-                            (sectionCount, specCount,
-                             'an ' if len(unexpected) == 1 else '',
-                             '' if len(unexpected) == 1 else 's',
-                             ', '.join(sorted(unexpected))))
+                            'illegal key(s): %s' % 
+                            (sectionCount, specCount, ', '.join(sorted(illegal_section_keys))))
 
     def _expandSpec(self, sequenceSpec):
         """
