@@ -53,10 +53,11 @@ class Sequences(object):
     }
 
     def __init__(self, spec, defaultLength=None, defaultIdPrefix=None):
-        self._defaultLength = defaultLength or self.DEFAULT_LENGTH
-        self._defaultIdPrefix = defaultIdPrefix or self.DEFAULT_ID_PREFIX
-        self._readSpecification(spec)
+        """TODO: Implement this function"""
+        self._defaultLength = defaultLength if defaultLength is not None else self.DEFAULT_LENGTH
+        self._defaultIdPrefix = defaultIdPrefix if defaultIdPrefix is not None else self.DEFAULT_ID_PREFIX
         self._idPrefixCount = {}
+        self._readSpecification(spec)
 
     def _readSpecification(self, spec):
         """
