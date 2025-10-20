@@ -318,8 +318,7 @@ class Sequences(object):
                             "Sequence with id '%s' has a count of %d. If you "
                             "want to specify one sequence with an id, the "
                             "count must be 1. To specify multiple sequences "
-                            "with an id prefix, use 'id prefix'." %
-                            (id_, nSequences))
+                            "with an id prefix, use 'id prefix'." / (id_, nSequences))
 
             try:
                 id_ = id_ + ' ' + spec['description']
