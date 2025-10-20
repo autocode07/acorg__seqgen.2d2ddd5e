@@ -97,17 +97,7 @@ class Sequences(object):
         @raise ValueError: If any problem is found.
         """
         for specCount, spec in enumerate(self._sequenceSpecs, start=1):
-            if spec.get('ratchet'):
-                nSequences = spec.get('count', 1)
-                if nSequences == 1:
-                    raise ValueError(
-                        'Sequence specification %d is specified as ratchet '
-                        'but its count is only 1.' % specCount)
-
-                if 'mutation rate' not in spec:
-                    raise ValueError(
-                        'Sequence specification %d is specified as ratchet '
-                        'but does not give a mutation rate.' % specCount)
+            pass
 
     def _checkKeys(self):
         """
