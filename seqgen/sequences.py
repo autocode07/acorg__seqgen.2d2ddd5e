@@ -333,10 +333,10 @@ class Sequences(object):
             if count == 0 and 'name' in spec:
                 name = spec['name']
                 if name in self._names:
+                    self._names[name] = read
+                else:
                     raise ValueError("Name '%s' is duplicated in the JSON "
                                      "specification." % name)
-                else:
-                    self._names[name] = read
 
             if not spec.get('skip'):
                 yield read
