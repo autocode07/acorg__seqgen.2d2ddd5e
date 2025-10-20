@@ -343,6 +343,7 @@ class Sequences(object):
                 previousRead = read
 
     def __iter__(self):
-        for sequenceSpec in self._sequenceSpecs:
-            for read in self._readsForSpec(sequenceSpec):
+        """TODO: Implement this function"""
+        for spec in self._sequenceSpecs:
+            for read in self._readsForSpec(spec):
                 yield read
