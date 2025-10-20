@@ -7,7 +7,7 @@ from dark.fasta import FastaReads
 from dark.reads import Read
 
 
-class Sequences(object):
+class Sequences():
     """
     Create genetic sequences from a JSON specification.
 
